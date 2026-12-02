@@ -31,3 +31,14 @@ La aplicación queda disponible en `http://localhost:3000`.
 docker build -t my-first-repo .
 docker run --rm -p 3000:3000 my-first-repo
 ```
+
+## Integración y despliegue continuo
+
+El workflow de GitHub Actions en `.github/workflows/docker-publish.yml` valida la sintaxis, construye la imagen y la publica en Docker Hub cada vez que se hace `push` a `main`.
+
+Configura estos secrets en GitHub, en `Settings > Secrets and variables > Actions`:
+
+- `DOCKERHUB_USERNAME`: tu usuario de Docker Hub.
+- `DOCKERHUB_TOKEN`: un access token de Docker Hub con permisos de lectura y escritura.
+
+La imagen se publica como `TU_USUARIO/my-first-repo:latest` y también con una etiqueta basada en el commit.
