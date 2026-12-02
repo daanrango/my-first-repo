@@ -1,24 +1,30 @@
-# Etapa 1: instalación de dependencias
-FROM node:24-alpine AS builder
+# Etapa 1: instalación aislada de dependencias
+FROM python:3.13-slim AS builder
 
 WORKDIR /app
 
-COPY package*.json ./
-
-RUN npm ci --omit=dev
+COPY requirements.txt ./
+RUN python -m venv /opt/venv \
+    && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # Etapa 2: ejecución
-FROM node:24-alpine AS production
+FROM python:3.13-slim AS production
 
 WORKDIR /app
 
-COPY --from=builder --chown=node:node /app/node_modules ./node_modules
-COPY --chown=node:node package*.json ./
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
 
-COPY --chown=node:node src ./src
+COPY --from=builder /opt/venv /opt/venv
+COPY requirements.txt ./
+RUN useradd --create-home appuser
 
-USER node
+COPY --chown=appuser:appuser src ./src
+
+ENV PATH="/opt/venv/bin:$PATH"
+
+USER appuser
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+CMD ["python", "src/index.py"]
