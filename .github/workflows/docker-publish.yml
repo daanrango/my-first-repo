@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE_NAME: my-first-repo
+  IMAGE_NAME: api-py-hello-world
 
 jobs:
   build-and-publish:
