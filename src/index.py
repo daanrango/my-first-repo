@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 
 
 app = Flask(__name__)
@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 @app.get("/")
 def home():
-    return "Hola mundo desde Python"
+    return jsonify({"message": "Hola mundo desde Python"})
 
 
 if __name__ == "__main__":
