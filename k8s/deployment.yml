@@ -13,8 +13,11 @@ spec:
       labels:
         app: api-python-da
     spec:
+      nodeSelector:
+        kubernetes.io/hostname: vm-alumno-07
       containers:
         - name: api-python-da
           image: daanrango/api-py-hello-world:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
