@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-python-da
+  namespace: vm-alumno-7
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: api-python-da
+  template:
+    metadata:
+      labels:
+        app: api-python-da
+    spec:
+      containers:
+        - name: api-python-da
+          image: daanrango/api-py-hello-world:latest
+          ports:
+            - containerPort: 3000
