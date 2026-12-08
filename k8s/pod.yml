@@ -1,0 +1,14 @@
+apiversion: v1
+kind: Pod
+metadata:
+  name: my-pod
+  namespace: vm-alumno-7
+  labels:
+    app: my-app
+    equipo: equipo-7
+spec:
+  containers:
+    - name: my-container
+      image: daanrango/api-py-hello-world:latest
+      ports:
+        - containerPort: 3000
