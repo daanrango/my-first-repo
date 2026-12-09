@@ -4,7 +4,6 @@ metadata:
   name: api-python-da
   namespace: vm-alumno-7
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: api-python-da
